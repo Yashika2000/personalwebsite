@@ -1,0 +1,40 @@
+  <main id="main">
+    <section class="book-hero" aria-labelledby="book-hero-title">
+      <div class="mist mist--a" aria-hidden="true"></div>
+      <div class="mist mist--b" aria-hidden="true"></div>
+      <div class="petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="container book-hero__inner">
+        <div class="book-hero__cover cover3d">
+          <div class="cover3d__book">
+            <img src="/images/Seasons_between_us_cover.jpg" alt="Cover of Seasons Between Us by Yashika Lanjewar: a curving ink tree with blossoms, green leaves and autumn leaves" width="360" height="556">
+          </div>
+        </div>
+        <div class="book-hero__text">
+          <p class="label">A poetry collection</p>
+          <h1 class="book-hero__title" id="book-hero-title"><span>Seasons</span><span><em>Between</em> Us</span></h1>
+          <p class="book-hero__poem">Some people arrive like spring.<br>Some leave like winter.<br>And some stay with us long<br>after their season has passed.</p>
+          <p class="book-hero__blurb">Poems about love, longing, rupture, betrayal, and learning when to hold on and when to let go.</p>
+          <div><button class="btn btn--primary btn--lg" type="button" data-dialog-open="buy" aria-haspopup="dialog">Get your copy</button></div>
+          <p style="font-size: .875rem; color: var(--muted)">Paperback and eBook</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container author" aria-label="About the author">
+      <div class="author__inner">
+        <img class="author__photo" src="/images/profilepic.jpg" alt="Yashika Lanjewar"> 
+        <div class="author__text">
+          <p class="label">About the author</p>
+          <p>Yashika Lanjewar is a Tokyo-based writer, photographer, and front-end developer.</p>
+        </div>
+        <a class="btn btn--ghost" href="/about">More about Yashika</a>
+      </div>
+    </section>
+  </main>
+  <div class="buy-bar">
+    <img src="/images/Seasons_between_us_cover.jpg" alt="" width="34" height="52">
+    <span>Seasons <em>Between</em> Us</span>
+    <button class="btn btn--primary btn--sm" type="button" data-dialog-open="buy" aria-haspopup="dialog">Get your copy</button>
+  </div>
+
+{{> buy-dialog}}

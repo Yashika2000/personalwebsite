@@ -1,0 +1,25 @@
+  <dialog class="modal" id="buy" aria-labelledby="buy-title">
+    <div class="modal__card">
+      <button class="modal__close" type="button" data-dialog-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="modal__body">
+        <p class="modal__kind">Poetry collection</p>
+        <h2 class="modal__title" id="buy-title">Seasons <em>Between</em> Us</h2>
+        <p class="modal__text">Tell me where you’re reading from, and how you’d like to hold it.</p>
+        <div class="chips" role="group" aria-label="Where are you reading from?">
+          <button class="chip" type="button" data-region="jp" aria-pressed="false">Japan</button>
+          <button class="chip" type="button" data-region="in" aria-pressed="false">India</button>
+          <button class="chip" type="button" data-region="us" aria-pressed="false">United States</button>
+          <button class="chip" type="button" data-region="uk" aria-pressed="false">United Kingdom</button>
+          <button class="chip" type="button" data-region="au" aria-pressed="false">Australia</button>
+        </div>
+        <div class="modal__actions">
+          <a class="btn btn--primary btn--lg" data-format="paperback" href="#" target="_blank" rel="noopener">Paperback</a>
+          <a class="btn btn--ghost btn--lg" data-format="ebook" href="#" target="_blank" rel="noopener">eBook</a>
+        </div>
+        <p class="modal__note" data-buy-note aria-live="polite"></p>
+      </div>
+      <div class="modal__media">
+        <img src="/images/Seasons_between_us_cover.jpg" alt="Cover of Seasons Between Us by Yashika Lanjewar" width="230" height="355">
+      </div>
+    </div>
+  </dialog>

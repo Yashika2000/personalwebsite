@@ -1,124 +1,100 @@
-<section class="about-onepage">
-
-  <!-- HERO -->
-  <header class="about-hero glass">
-    
-    <!-- PHOTO POP-OUT -->
-    <div class="hero-right">
-      <div class="photo-frame">
-      <div class="frame-surface"></div>
-      <img class="about-photo" src="/images/profilepic.png" alt="Yashika">
+  <main id="main">
+    <section class="container about-intro" aria-labelledby="about-title">
+      <div class="portrait"><img src="/images/profilepic1.jpg" alt="Yashika Lanjewar"></div>
+      <div class="about-intro__text">
+        <h1 class="page-title" id="about-title">Yashika <em>Lanjewar</em></h1>
+        <p class="about-intro__role">Senior Analyst, Accenture Japan · Front-end and hybrid mobile</p>
+        <p>Over three years building front-end and hybrid mobile apps in Angular, Ionic and TypeScript. Since July 2025 I’ve been building features for a next-generation smartphone banking app for a major Japanese regional bank, working from Japanese-language specifications.</p>
+        <div class="about-intro__actions">
+          <a class="btn btn--primary" href="/files/Yashika_Lanjewar_CV.pdf" download>Download CV</a>
+          <a class="btn btn--ghost" href="/contact">Contact me</a>
+        </div>
+        <div class="socials"><a class="text-link" href="#">LinkedIn</a><a class="text-link" href="#">GitHub</a></div>
       </div>
+    </section>
 
-
-    </div>
-    <div class="hero-left">
-      <h1 class="about-title">Hello, I’m Yashika.</h1>
-      <p class="about-lede">
-        I build quiet visuals and honest words — photography, poetry, and thoughtful web craft.
-      </p>
-
-      <div class="about-badges">
-        <span class="badge">Tokyo-based</span>
-        <span class="badge">Photography</span>
-        <span class="badge">Poetry</span>
-        <span class="badge">Frontend</span>
+    <section class="band" aria-labelledby="exp-title">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2 class="section-title" id="exp-title">Experience</h2>
+          <p><strong style="color: var(--ink)">Senior Analyst, Accenture Japan</strong> · Dec 2022 – present</p>
+        </div>
+        <ol class="timeline" reversed>
+          <li>
+            <p class="timeline__when">Jul 2025 – now</p>
+            <div class="timeline__body">
+              <h3>Smartphone banking app</h3>
+              <p>Front-end development in Angular and Ionic for a large-scale banking app: onboarding and transaction flows across modules, API integration with structured error handling, and cleaner, more modular components. 30+ merge requests merged.</p>
+              <ul class="highlights"><li><div class="highlights__head"><strong>Kotora P2P remittance: alias authentication</strong><span>Feb – May 2026</span></div><p>A 7-screen, multi-step flow for registering email addresses and phone numbers as payment aliases. Reactive forms with custom validators and 6-digit OTP, granular API error handling, idempotency keys on every screen so weak mobile networks can’t cause duplicate requests, and offline-aware screens that retry on reconnection.</p></li><li><div class="highlights__head"><strong>Notification inbox</strong><span>Oct – Nov 2025</span></div><p>Category tabs (All / Transactions / Other), per-tab unread badges with cross-tab sync, scroll and tab state kept between screens, Firebase Analytics events, and the Java / Spring category logic behind it.</p></li><li><div class="highlights__head"><strong>Push-notification settings</strong><span>Jul – Sep 2025</span></div><p>The notification-settings dialog and its API flow, plus fixes from integration testing and design review.</p></li></ul>
+              <ul class="chips" role="list"><li class="chip">Angular</li><li class="chip">Ionic</li><li class="chip">TypeScript</li><li class="chip">RxJS</li><li class="chip">Akita</li><li class="chip">Cordova</li></ul>
+            </div>
+          </li>
+          <li>
+            <p class="timeline__when">Apr – Jun 2025</p>
+            <div class="timeline__body">
+              <h3>System maintenance and support</h3>
+              <p>Support and deployment for enterprise application features; found root causes of defects from testing through log analysis, and helped resolve production issues.</p>
+            </div>
+          </li>
+          <li>
+            <p class="timeline__when">Dec 2024 – Mar 2025</p>
+            <div class="timeline__body">
+              <h3>Insurance automation testing</h3>
+              <p>Built and ran automated test scenarios in Robot Framework and designed test cases against functional requirements, catching critical issues before system integration testing.</p><ul class="chips" role="list"><li class="chip">Robot Framework</li></ul>
+            </div>
+          </li>
+          <li>
+            <p class="timeline__when">Mar 2023 – Nov 2024</p>
+            <div class="timeline__body">
+              <h3>E-commerce web platform</h3>
+              <p>Front-end features and UI improvements for a web platform, plus debugging and performance work within a standard Git workflow.</p>
+            </div>
+          </li>
+        </ol>
       </div>
+    </section>
 
-      <a class="btn-primary" href="/contact">Get in touch</a>
-    </div>
-
-  </header>
-
-  <!-- CONTENT GRID -->
-  <section class="about-grid-2">
-    <!-- LEFT COLUMN -->
-    <div class="col glass">
-
-      <h2 class="section-title">Experience</h2>
-      <div class="xp-card glass glass--hover">
-        <div class="xp-top">
-          <span class="xp-role">Senior Analyst</span>
-          <span class="xp-meta">Accenture · Tokyo</span>
-        </div>
-        <p class="xp-text">
-          Building web + mobile UI, automation/testing, and production-ready features for enterprise apps.
-        </p>
-        <div class="xp-tags">
-          <span class="tag">Angular</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Java</span>
-          <span class="tag">AWS</span>
-        </div>
+    <section class="container narrow skills" aria-labelledby="skills-title">
+      <h2 class="section-title" id="skills-title">Skills</h2>
+      <div class="skills__grid"><div class="skills__group"><h3 class="label">Front end</h3><ul class="chips" role="list"><li class="chip">TypeScript</li><li class="chip">JavaScript</li><li class="chip">HTML / SCSS</li><li class="chip">Angular</li><li class="chip">Ionic</li><li class="chip">ngx-translate (i18n)</li></ul></div><div class="skills__group"><h3 class="label">State and reactive</h3><ul class="chips" role="list"><li class="chip">RxJS</li><li class="chip">Akita</li><li class="chip">Reactive forms</li></ul></div><div class="skills__group"><h3 class="label">Mobile</h3><ul class="chips" role="list"><li class="chip">Hybrid apps (iOS, Android)</li><li class="chip">Apache Cordova</li><li class="chip">Native plugins</li><li class="chip">WebView integration</li></ul></div><div class="skills__group"><h3 class="label">APIs and back end</h3><ul class="chips" role="list"><li class="chip">REST APIs</li><li class="chip">OTP / SMS auth</li><li class="chip">Idempotency keys</li><li class="chip">Java</li><li class="chip">Spring</li><li class="chip">MyBatis</li></ul></div><div class="skills__group"><h3 class="label">Cloud and analytics</h3><ul class="chips" role="list"><li class="chip">AWS (SSM, CloudWatch, S3)</li><li class="chip">Firebase Analytics</li></ul></div><div class="skills__group"><h3 class="label">Tools and practice</h3><ul class="chips" role="list"><li class="chip">Git / GitLab</li><li class="chip">Figma</li><li class="chip">Robot Framework</li><li class="chip">Agile / Scrum</li></ul></div>
       </div>
+    </section>
 
-      <div class="xp-card glass glass--hover">
-        <div class="xp-top">
-          <span class="xp-role">Creative Work</span>
-          <span class="xp-meta">Photography · Poetry</span>
-        </div>
-        <p class="xp-text">
-          Stock photography + personal poetry collection focused on longing, healing, and becoming.
-        </p>
-        <div class="xp-tags">
-          <span class="tag">iPhone 14 Pro</span>
-          <span class="tag">Lightroom</span>
-          <span class="tag">CapCut</span>
-        </div>
-      </div>
-      <h2 class="section-title">Education</h2>
-      <div class="timeline">
-        <div class="t-item">
-          <div class="t-year">2020</div>
-          <div class="t-body">
-            <div class="t-head">IIT Kharagpur</div>
-            <div class="t-sub">Undergrad</div>
-          </div>
-        </div>
-
-        <div class="t-item">
-          <div class="t-year">2023–Now</div>
-          <div class="t-body">
-            <div class="t-head">Accenture Japan</div>
-            <div class="t-sub">Senior Analyst</div>
-          </div>
+    <section class="container narrow two-col" aria-label="Education and languages">
+      <div>
+        <h2 class="section-title">Education</h2>
+        <div class="edu">
+          <div class="edu__head"><h3>IIT Kharagpur</h3><span>2022</span></div>
+          <p>B.Tech, Mechanical Engineering</p>
+          <p class="edu__small">JEE Advanced 2018: 99.967 percentile. JEE Main 2018: 99.975 percentile (all India).</p>
         </div>
       </div>
-
-    </div>
-
-    <!-- RIGHT COLUMN -->
-    <div class="col glass">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills">
-        <span class="skill">HTML</span>
-        <span class="skill">CSS</span>
-        <span class="skill">JavaScript</span>
-        <span class="skill">Node.js</span>
-        <span class="skill">Express</span>
-        <span class="skill">Handlebars</span>
-        <span class="skill">Git</span>
-        <span class="skill">SQL</span>
-        <span class="skill">TypeScript</span>
-        <span class="skill">AWS</span>
+      <div>
+        <h2 class="section-title">Languages</h2>
+        <ul class="rows">
+          <li><span>English</span><span>Professional</span></li>
+          <li><span>Japanese</span><span>JLPT N3</span></li>
+          <li><span>Hindi</span><span>Native</span></li>
+          <li><span>Marathi</span><span>Native</span></li>
+        </ul>
       </div>
+    </section>
 
-      <h2 class="section-title">Languages</h2>
-      <div class="lang-row">
-        <div class="lang">English <span class="muted">Fluent</span></div>
-        <div class="lang">Japanese <span class="muted">N4 prep</span></div>
-        <div class="lang">Hindi <span class="muted">Native</span></div>
-        <div class="lang">Marathi <span class="muted">Native</span></div>
+    <section class="container narrow outside" aria-label="Outside work">
+      <div class="outside__inner">
+        <p class="label">Outside work</p>
+        <p>Photography, poetry, the gym, cafés, and <em>long night walks.</em></p>
+        <div class="outside__links"><a class="text-link" href="/photography">See the photographs →</a><a class="text-link" href="/book">Read the book →</a></div>
       </div>
+    </section>
 
-      <h2 class="section-title">Hobbies</h2>
-      <div class="hobbies">
-        <span class="hobby">📷 Photography</span>
-        <span class="hobby">✍️ Poetry</span>
-        <span class="hobby">🏋️ Gym</span>
-        <span class="hobby">☕ Cafés</span>
-        <span class="hobby">🌙 Night walks</span>
+    <section class="container narrow cta" aria-label="Get in touch">
+      <div class="cta__inner">
+        <p>Let’s work <em>together.</em></p>
+        <div class="cta__actions">
+          <a class="btn btn--light" href="/contact">Contact me</a>
+          <a class="btn btn--outline-light" href="/files/Yashika_Lanjewar_CV.pdf" download>Download CV</a>
+        </div>
       </div>
-    </div>
-  </section>
-</section>
+    </section>
+  </main>
