@@ -111,6 +111,7 @@ function initBuy(): void {
 
 /* ---------- Work overlay ---------- */
 function renderProject(dialog: HTMLDialogElement, project: Project): void {
+  dialog.dataset.projectId = project.id;
   const set = (sel: string, text: string): void => {
     const el = $<HTMLElement>(sel, dialog);
     if (el) el.textContent = text;

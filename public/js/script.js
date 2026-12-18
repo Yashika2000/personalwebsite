@@ -113,6 +113,7 @@ function initBuy() {
 }
 /* ---------- Work overlay ---------- */
 function renderProject(dialog, project) {
+    dialog.dataset.projectId = project.id;
     const set = (sel, text) => {
         const el = $(sel, dialog);
         if (el)

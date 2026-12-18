@@ -41,6 +41,13 @@
     return 'page_content';
   }
 
+  // Keep readable event names even though the original card IDs are shorter.
+  const projectNames = { shigoto: 'shigotojp', journal: 'writers_journal', wallet: 'shinrai_bank' };
+  const footerPlatforms = {
+    'www.linkedin.com': 'linkedin', 'www.facebook.com': 'facebook',
+    'www.instagram.com': 'instagram', 'github.com': 'github',
+  };
+
   function onClick(event) {
     if (!(event.target instanceof Element)) return;
     const element = event.target.closest('a, button');
@@ -48,20 +55,37 @@
     const common = { placement: placement(element) };
 
     if (element.matches('[data-dialog-open="buy"]')) {
-      track('book_buy_click', { ...common, book_title: 'Seasons Between Us' });
+      track('book_buy_tap_event', { ...common, book_title: 'Seasons Between Us' });
       return;
     }
     if (element.matches('#buy [data-region]')) {
-      track('book_region_select', { ...common, book_region: element.dataset.region });
+      track('book_region_tap_event', { ...common, book_region: element.dataset.region });
       return;
     }
     if (element.matches('.gallery__item')) {
       const image = element.querySelector('img');
-      track('photo_open', { ...common, photo_path: image?.getAttribute('src') });
+      track('photo_tap_event', { ...common, photo_path: image?.getAttribute('src') });
       return;
     }
     if (element.matches('[data-project]')) {
-      track('project_open', { ...common, project_id: element.dataset.project });
+      const project = projectNames[element.dataset.project];
+      if (project) track(`${project}_tap_event`, { ...common, project_id: project });
+      return;
+    }
+    if (element.matches('[data-dialog-open="menu"]')) {
+      track('menu_open_tap_event', common);
+      return;
+    }
+    if (element.matches('[data-dialog-close]')) {
+      track('dialog_close_tap_event', { ...common, dialog_id: element.closest('dialog')?.id });
+      return;
+    }
+    if (element.matches('#contact-form button[type="submit"]')) {
+      track('contact_submit_tap_event', common);
+      return;
+    }
+    if (element.matches('[data-send-another]')) {
+      track('contact_send_another_tap_event', common);
       return;
     }
     if (!element.matches('a[href]')) return;
@@ -70,7 +94,7 @@
     const url = new URL(href, location.href);
     if (element.matches('#buy [data-format]')) {
       const region = document.querySelector('#buy [data-region][aria-pressed="true"]');
-      track('book_store_click', {
+      track('book_store_tap_event', {
         ...common, book_title: 'Seasons Between Us',
         book_format: element.dataset.format,
         book_region: region?.dataset.region || 'unknown',
@@ -78,10 +102,20 @@
         link_url: url.origin + url.pathname,
       });
     } else if (element.hasAttribute('download') && /\.pdf$/i.test(url.pathname)) {
-      track('cv_download_click', { ...common, file_name: url.pathname.split('/').pop() });
+      track('cv_download_tap_event', { ...common, file_name: url.pathname.split('/').pop() });
+    } else if (element.matches('[data-project-demo]') || element.matches('[data-project-source]')) {
+      const project = projectNames[element.closest('#project')?.dataset.projectId];
+      const destination = element.matches('[data-project-demo]') ? 'demo' : 'github';
+      if (project) track(`${project}_${destination}_tap_event`, {
+        ...common, project_id: project, link_type: destination, link_url: url.origin + url.pathname,
+      });
+    } else if (element.closest('footer')) {
+      const platform = footerPlatforms[url.hostname];
+      if (platform) track(`footer_${platform}_tap_event`, { ...common, platform, link_url: url.origin + url.pathname });
     } else if (url.hostname === 'stock.adobe.com' || /(^|\.)shutterstock\.com$/.test(url.hostname)) {
-      track('photography_portfolio_click', {
-        ...common, platform: url.hostname === 'stock.adobe.com' ? 'adobe_stock' : 'shutterstock',
+      const platform = url.hostname === 'stock.adobe.com' ? 'adobe_stock' : 'shutterstock';
+      track(`${platform}_tap_event`, {
+        ...common, platform,
         link_url: url.origin + url.pathname,
       });
     } else if (element.closest('.contact__direct')) {
@@ -89,9 +123,9 @@
       const method = url.protocol === 'mailto:' ? 'email'
         : /(^|\.)linkedin\.com$/.test(url.hostname) ? 'linkedin'
         : url.hostname === 'github.com' ? 'github' : 'other';
-      track('contact_link_click', { ...common, contact_method: method });
+      track('contact_link_tap_button', { ...common, contact_method: method });
     } else if (url.origin === location.origin && !href.startsWith('#')) {
-      track(url.pathname === '/contact' ? 'contact_page_click' : 'navigation_click', {
+      track(url.pathname === '/contact' ? 'contact_page_tap_event' : 'navigation_tap_event', {
         ...common, destination_path: url.pathname,
       });
     }

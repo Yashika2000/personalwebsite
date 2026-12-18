@@ -70,7 +70,7 @@ test('book funnel distinguishes buy, region, successful dialog views and outboun
   store.dataset.format = 'paperback';
   app.click(store);
   const events = app.events();
-  assert.deepEqual(events.map(args => args[1]), ['book_buy_click', 'book_region_select', 'dialog_view', 'book_store_click']);
+  assert.deepEqual(events.map(args => args[1]), ['book_buy_tap_event', 'book_region_tap_event', 'dialog_view', 'book_store_tap_event']);
   assert.equal(events[0][2].placement, 'sticky_bar');
   assert.equal(events[3][2].store, 'amazon');
   assert.equal(events[3][2].book_format, 'paperback');
@@ -86,11 +86,65 @@ test('counts CV, both stock portfolios, contact navigation and email without an 
   app.click(link('/contact'));
   app.click(link('mailto:private@example.com', [], {}, { '.contact__direct': {} }));
   const events = app.events();
-  assert.deepEqual(events.map(args => args[1]), ['cv_download_click', 'photography_portfolio_click', 'photography_portfolio_click', 'contact_page_click', 'contact_link_click']);
+  assert.deepEqual(events.map(args => args[1]), ['cv_download_tap_event', 'adobe_stock_tap_event', 'shutterstock_tap_event', 'contact_page_tap_event', 'contact_link_tap_button']);
   assert.equal(events[1][2].platform, 'adobe_stock');
   assert.equal(events[2][2].platform, 'shutterstock');
   assert.equal(events[4][2].contact_method, 'email');
   assert.ok(!JSON.stringify(events).includes('private@example.com'));
+});
+
+test('each project card, demo and GitHub link has a distinct event, even when reusing the dialog', () => {
+  const app = setup();
+  const config = {};
+  vm.runInNewContext(fs.readFileSync('public/js/config.js', 'utf8').replaceAll('export const', 'var'), config);
+  const script = fs.readFileSync('public/js/script.js', 'utf8');
+  const renderSource = script.slice(script.indexOf('function renderProject('), script.indexOf('function initWork('));
+  const renderer = { $: () => null };
+  vm.runInNewContext(renderSource, renderer);
+  const dialog = { dataset: {} };
+  const slugs = { shigoto: 'shigotojp', journal: 'writers_journal', wallet: 'shinrai_bank' };
+  const expected = [];
+  for (const project of Object.values(config.PROJECTS)) {
+    const slug = slugs[project.id];
+    const card = new Element(['[data-project]']);
+    card.dataset.project = project.id;
+    app.click(card);
+    renderer.renderProject(dialog, project);
+    assert.equal(dialog.dataset.projectId, project.id);
+    app.click(link(project.demoUrl, ['[data-project-demo]'], {}, { '#project': dialog }));
+    app.click(link(project.sourceUrl, ['[data-project-source]'], {}, { '#project': dialog }));
+    expected.push(`${slug}_tap_event`, `${slug}_demo_tap_event`, `${slug}_github_tap_event`);
+  }
+  assert.deepEqual(app.events().map(args => args[1]), expected);
+  assert.equal(new Set(expected).size, 9);
+  assert.ok(app.events().every(args => /^[a-z][a-z0-9_]{0,39}$/.test(args[1])));
+});
+
+test('footer links have individual events and never overlap project GitHub events', () => {
+  const app = setup();
+  const footer = { footer: {} };
+  for (const url of ['https://www.linkedin.com/in/yashika/', 'https://www.facebook.com/yashika/', 'https://www.instagram.com/yashika/', 'https://github.com/Yashika2000']) {
+    app.click(link(url, [], {}, footer));
+  }
+  assert.deepEqual(app.events().map(args => args[1]), [
+    'footer_linkedin_tap_event', 'footer_facebook_tap_event', 'footer_instagram_tap_event', 'footer_github_tap_event',
+  ]);
+  assert.ok(app.events().every(args => args[2].placement === 'footer'));
+});
+
+test('tracks contact methods and additional buttons separately from successful leads', () => {
+  const app = setup();
+  for (const url of ['mailto:private@example.com', 'https://www.linkedin.com/in/yashika/', 'https://github.com/Yashika2000']) {
+    app.click(link(url, [], {}, { '.contact__direct': {} }));
+  }
+  assert.deepEqual(app.events().map(args => args[2].contact_method), ['email', 'linkedin', 'github']);
+  for (const selector of ['[data-dialog-open="menu"]', '[data-dialog-close]', '#contact-form button[type="submit"]', '[data-send-another]']) {
+    app.click(new Element([selector]));
+  }
+  assert.deepEqual(app.events().slice(3).map(args => args[1]), [
+    'menu_open_tap_event', 'dialog_close_tap_event', 'contact_submit_tap_event', 'contact_send_another_tap_event',
+  ]);
+  assert.ok(!app.events().some(args => args[1] === 'generate_lead'));
 });
 
 test('ignores unavailable links and right clicks; one activation yields one event', () => {
