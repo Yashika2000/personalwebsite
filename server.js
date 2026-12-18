@@ -2,6 +2,10 @@ const express = require('express');
 const exphbs = require('express-handlebars');
 
 const app = express();
+// Set this to the existing GA4 web stream ID in the hosting environment.
+const analyticsId = process.env.GA_MEASUREMENT_ID || 'G-3SRKM0WMTZ';
+app.locals.analyticsId = /^G-[A-Z0-9]+$/.test(analyticsId) ? analyticsId : '';
+app.locals.analyticsDebug = process.env.GA_DEBUG === 'true';
 app.engine('handlebars', exphbs.engine({
     defaultLayout: 'main',
     helpers: {

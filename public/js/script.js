@@ -15,6 +15,7 @@ function initDialogs() {
             if (dialog instanceof HTMLDialogElement) {
                 event.preventDefault();
                 dialog.showModal();
+                document.dispatchEvent(new CustomEvent('site:dialog_open', { detail: { dialog_id: dialog.id } }));
             }
         });
     });
@@ -172,6 +173,7 @@ function initWork() {
                 return;
             renderProject(dialog, project);
             dialog.showModal();
+            document.dispatchEvent(new CustomEvent('site:dialog_open', { detail: { dialog_id: dialog.id } }));
         });
     });
 }
@@ -191,6 +193,7 @@ function initLightbox() {
             photo.src = thumbnail.currentSrc || thumbnail.src;
             photo.alt = thumbnail.alt;
             dialog.showModal();
+            document.dispatchEvent(new CustomEvent('site:dialog_open', { detail: { dialog_id: dialog.id } }));
         });
     });
 }
@@ -246,6 +249,7 @@ function initContact() {
                     throw new Error(`Request failed: ${res.status}`);
             }
             form.reset();
+            document.dispatchEvent(new CustomEvent('contact:sent'));
             form.hidden = true;
             sent.hidden = false;
             sent.querySelector("h2")?.focus();

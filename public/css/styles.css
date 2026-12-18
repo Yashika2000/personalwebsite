@@ -142,7 +142,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-bg-secondary) !important; /* #F2D9A0 */
+  color: var(--color-accent-secondary);
 }
 
 .navbar,
@@ -159,7 +159,9 @@ a:hover {
 
 .navbar .nav-link:hover,
 .navbar .nav-link:focus {
-  color: var(--color-bg-secondary) !important; /* #F2D9A0 */
+  color: var(--color-text-inverse) !important;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 .masonry {
@@ -1379,18 +1381,18 @@ a:hover {
 /* ---------- 1. Tokens ---------- */
 :root {
   /* colour */
-  --maroon: #5A0A1A; a       /* primary: header text, buttons, headings */
+  --maroon: #5A0A1A;         /* primary: header text, buttons, headings */
   --maroon-deep: #3A0611;   /* hover */
   --wine: #6E1430;          /* overlay headings and chips */
   --rose: #7A1530;          /* small labels */
   --cream: #F3E6C8;         /* page ground */
   --ivory: #FBF8F1;         /* cards, book band */
   --paper: #FFFFFF;
-  --sand: #E6D7BA;          /* overlay card */
-  --sand-deep: #D9C7A6;     /* image placeholders, overlay media panel */
+  --sand: #FAF8F6;          /* soft neutral overlay card */
+  --sand-deep: #EEE9E6;     /* image placeholders, overlay media panel */
   --line: #E2CFA6;          /* hairlines and borders */
   --line-soft: #E8E0D0;
-  --chip: #F0E3C8;
+  --chip: #F2EBED;
   --chip-line: #C9A9A0;
   --blossom: #EDB9C3;
   --ink: #1F1B1A;           /* headings */
@@ -1434,6 +1436,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 a { color: var(--maroon); }
 a:hover { color: var(--maroon-deep); }
+a, button { -webkit-tap-highlight-color: rgba(90, 10, 26, .08); }
 
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 500; color: var(--ink); }
 p { margin: 0; }
@@ -1602,9 +1605,11 @@ button.chip[aria-pressed="true"] { background: var(--wine); border-color: var(--
   display: flex; flex-direction: column; gap: 14px; padding: 14px;
   background: var(--ivory); border: 1px solid var(--line); border-radius: 26px;
   color: var(--ink); text-decoration: none; text-align: left; font: inherit; cursor: pointer;
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
 }
-.room:hover, .room:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lift); color: var(--ink); }
+.room:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); border-color: var(--chip-line); color: var(--ink); }
+.room:focus-visible { outline: 2px solid var(--maroon); outline-offset: 4px; border-radius: 26px; }
+.room:active { transform: translateY(0); box-shadow: none; }
 .room__media { position: relative; flex: 1; min-height: 170px; }
 .room__media img {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -1631,7 +1636,7 @@ dialog.modal[open] { display: block; animation: modal-in .35s var(--ease); }
 .modal__card {
   position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 5vw, 56px);
   max-height: calc(100dvh - 28px); overflow-y: auto;
-  background: var(--sand); border: 1px solid #D6C19C; border-radius: var(--radius-xl);
+  background: var(--sand); border: 1px solid var(--line-soft); border-radius: var(--radius-xl);
   padding: clamp(24px, 5vw, 64px); box-shadow: 0 40px 90px rgba(0, 0, 0, .35);
 }
 .modal__close {
@@ -1652,7 +1657,7 @@ dialog.modal[open] { display: block; animation: modal-in .35s var(--ease); }
 .modal__note { font-size: .875rem; color: #5C4A45; min-height: 1.4em; }
 .modal__media {
   flex: 1 1 340px; align-self: stretch; min-height: 380px;
-  background: var(--sand-deep); border: 1px solid #CDB58F; border-radius: 26px;
+  background: var(--sand-deep); border: 1px solid var(--line-soft); border-radius: 26px;
   display: flex; align-items: center; justify-content: center; padding: 40px; color: #5C4A45; font-size: .8125rem;
 }
 #buy .modal__media img { width: 230px; aspect-ratio: 900 / 1391; object-fit: cover; border-radius: 3px 7px 7px 3px; box-shadow: 0 24px 44px rgba(46, 42, 40, .3); }
@@ -1857,6 +1862,7 @@ dialog.modal[open] { display: block; animation: modal-in .35s var(--ease); }
 
 /* ---------- 12. Photography ---------- */
 .photo-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.photo-head__links { display: flex; flex-wrap: wrap; gap: 12px; }
 .photo-head small { font-size: .875rem; color: #6B5B55; }
 .gallery { padding-block: 24px 104px; columns: 3 300px; column-gap: 20px; }
 .gallery__item { display: block; width: 100%; margin: 0 0 20px; padding: 0; border: 0; background: none; cursor: zoom-in; break-inside: avoid; border-radius: 6px; overflow: hidden; }

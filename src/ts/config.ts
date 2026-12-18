@@ -91,10 +91,12 @@ export const PROJECTS: Record<string, Project> = {
   },
   wallet: {
     id: "wallet",
-    kind: "In progress",
-    title: "Digital Wallet",
-    description: "My next build.",
-    stack: [],
-    comingSoon: true,
+    kind: "Web App",
+    title: "Shinrai Bank",
+    description: "Shinrai Bank is a full-stack banking simulation featuring secure authentication, reliable transfers, transaction tracking, and a responsive interface.",
+    demoUrl: "https://shinraibank-exko.onrender.com/",
+    sourceUrl: "https://github.com/Yashika2000/bank",
+    stack: ["React", "TypeScript", "SQLite"],
+    image: "/images/bank.png",
   },
 };
