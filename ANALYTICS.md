@@ -43,6 +43,10 @@ Custom events also include `page_path`. Click events work for touch, mouse and k
 
 ## Reports to use
 
+For distinct pages, open **Pages and screens** and select **Page path and screen class** as the table dimension. The former shared page title grouped older visits under Yashika Lanjewar; the layout now uses each route's title for new visits.
+
+For acquisition, use **Traffic acquisition** with **Session source / medium** (rather than First user source / medium, which answers where someone originally came from). Tag the links you share externally, for example `/book?utm_source=instagram&utm_medium=social&utm_campaign=book_launch`. Use consistent sources such as `instagram`, `linkedin` and `newsletter`, with appropriate mediums such as `social` and `email`. Preserve these parameters through redirects. The GA config preserves the full incoming page URL for campaign attribution. Do not put personal information in URLs or UTM values, or tag internal navigation with UTMs. Direct/bookmark visits and visits with no available referral information can still appear as `(direct) / (none)`; missing historical sources cannot be recovered.
+
 - Use **Realtime** to confirm visits and events after deployment. For detailed debugging, set `GA_DEBUG=true` in the server environment, restart, and use **DebugView**. Disable the flag after testing. Collection still depends on browser settings, blockers and any consent setup.
 - In **Pages and screens**, compare page paths `/book`, `/photography`, `/about` and `/contact` for views and users.
 - In **Events**, compare event count and total users for the custom event names above. Standard reports are not immediate; allow processing time after testing in Realtime.

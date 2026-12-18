@@ -18,11 +18,11 @@ class Element {
   hasAttribute(key) { return key in this.attributes; }
 }
 
-function setup(id = 'G-3SRKM0WMTZ') {
+function setup(id = 'G-3SRKM0WMTZ', pageUrl = 'https://example.com/book') {
   const handlers = {};
   const scripts = [];
   const context = {
-    window: {}, Element, URL, location: new URL('https://example.com/book'),
+    window: {}, Element, URL, location: new URL(pageUrl),
     document: {
       title: 'Seasons Between Us',
       querySelector(selector) {
@@ -57,6 +57,15 @@ test('initializes one tag and uses automatic page views, including on repeated i
   assert.equal(commands.filter(args => args[0] === 'config').length, 1);
   assert.equal(commands[1][2].page_title, 'Seasons Between Us');
   assert.equal(app.events().length, 0, 'must not emit a second manual page_view');
+});
+
+test('preserves inbound campaign tags for GA4 session attribution', () => {
+  const url = 'https://example.com/book?utm_source=instagram&utm_medium=social&utm_campaign=book_launch&gclid=test';
+  const app = setup('G-3SRKM0WMTZ', url);
+  const config = app.context.window.dataLayer.find(args => args[0] === 'config');
+  assert.equal(config[2].page_location, url);
+  app.click(link('/contact'));
+  assert.equal(app.events()[0][2].page_path, '/book');
 });
 
 test('book funnel distinguishes buy, region, successful dialog views and outbound formats', () => {

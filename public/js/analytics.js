@@ -11,7 +11,8 @@
     window.gtag('js', new Date());
     // The config command sends one page_view; do not also send it manually.
     window.gtag('config', measurementId, {
-      page_location: location.origin + location.pathname,
+      // Preserve campaign parameters (UTMs, click IDs) for source attribution.
+      page_location: location.href,
       page_title: document.title,
       ...(debug ? { debug_mode: true } : {}),
     });
