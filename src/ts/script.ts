@@ -20,6 +20,7 @@ function initDialogs(): void {
       if (dialog instanceof HTMLDialogElement) {
         event.preventDefault();
         dialog.showModal();
+        trigger.setAttribute('aria-expanded', 'true');
         document.dispatchEvent(new CustomEvent('site:dialog_open', { detail: { dialog_id: dialog.id } }));
       }
     });
@@ -35,6 +36,8 @@ function initDialogs(): void {
     });
     // Stop the page behind from scrolling while a dialog is open.
     dialog.addEventListener("close", () => {
+      $$<HTMLElement>('[data-dialog-open]', document).filter((trigger) => trigger.dataset.dialogOpen === dialog.id)
+        .forEach((trigger) => trigger.setAttribute('aria-expanded', 'false'));
       if (!document.querySelector("dialog[open]")) document.body.style.overflow = "";
     });
     new MutationObserver(() => {

@@ -200,6 +200,7 @@ test('actual server serves the analytics tag and script on every page', async ()
       const response = await fetch(`http://127.0.0.1:${port}${path}`);
       assert.equal(response.status, 200, path);
       const html = await response.text();
+      assert.equal((html.match(/id="menu"/g) || []).length, 1, `${path}: mobile menu must exist`);
       assert.equal((html.match(/name="ga-measurement-id"/g) || []).length, 1, path);
       assert.ok(html.includes('content="G-3SRKM0WMTZ"'), path);
       assert.equal((html.match(/src="\/js\/analytics.js"/g) || []).length, 1, path);

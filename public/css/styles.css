@@ -1524,7 +1524,7 @@ button.chip[aria-pressed="true"] { background: var(--wine); border-color: var(--
 /* Phone menu (a <dialog>) */
 .menu {
   width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
-  border: 0; background: var(--cream); color: var(--text);
+  border: 0; background: var(--cream); color: var(--text); overflow-y: auto;
 }
 .menu::backdrop { background: rgba(40, 4, 12, .4); }
 .menu__inner { min-height: 100%; display: flex; flex-direction: column; padding: 0 24px 32px; }
